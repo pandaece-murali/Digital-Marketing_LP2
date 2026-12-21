@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Script from "next/script";
@@ -41,7 +42,24 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           }}
         />
         {/* End Google Tag Manager */}
+
+        {/* Google Analytics 4 */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-KF30HKD6DG"
+          strategy="afterInteractive"
+        />
+
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-KF30HKD6DG');
+          `}
+        </Script>
+        {/* End Google Analytics 4 */}
       </head>
+
       <body className={inter.variable}>
         {/* Google Tag Manager (noscript) */}
         <noscript>
@@ -56,6 +74,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
         {children}
 
+        {/* CRM External Tracking */}
         <Script
           src="https://crm.pandaece.com/js/external-tracking.js"
           data-tracking-id="tk_c8115cbbe8574c6eb5fee47615eb895c"

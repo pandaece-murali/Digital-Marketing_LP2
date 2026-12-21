@@ -29,35 +29,47 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        {/* Google Tag Manager */}
-        <Script
-          id="google-tag-manager"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PRMX3V5C');`,
-          }}
-        />
-        {/* End Google Tag Manager */}
-
-        {/* Google Analytics 4 */}
+        {/* Google Analytics 4 + Google Ads */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-KF30HKD6DG"
           strategy="afterInteractive"
         />
 
-        <Script id="google-analytics" strategy="afterInteractive">
+        <Script
+          id="google-analytics-ads"
+          strategy="afterInteractive"
+        >
           {`
             window.dataLayer = window.dataLayer || [];
-            function gtag(){window.dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-KF30HKD6DG');
+            window.gtag = function(){window.dataLayer.push(arguments);};
+
+            window.gtag('js', new Date());
+
+            window.gtag('config', 'G-KF30HKD6DG');
+            window.gtag('config', 'AW-17011789341');
           `}
         </Script>
-        {/* End Google Analytics 4 */}
+
+        {/* Google Tag Manager */}
+        <Script
+          id="google-tag-manager"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function(w,d,s,l,i){
+                w[l]=w[l]||[];
+                w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+                var f=d.getElementsByTagName(s)[0],
+                j=d.createElement(s),
+                dl=l!='dataLayer'?'&l='+l:'';
+                j.async=true;
+                j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+                f.parentNode.insertBefore(j,f);
+              })(window,document,'script','dataLayer','GTM-PRMX3V5C');
+            `,
+          }}
+        />
+        {/* End Google Tag Manager */}
       </head>
 
       <body className={inter.variable}>
@@ -74,7 +86,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
         {children}
 
-        {/* CRM External Tracking */}
+        {/* PANDAeCe CRM Tracking */}
         <Script
           src="https://crm.pandaece.com/js/external-tracking.js"
           data-tracking-id="tk_c8115cbbe8574c6eb5fee47615eb895c"
